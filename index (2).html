@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>远行志 · 旅行灵感定制</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --border: #e0e0e0;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555;
+      --text-muted: #999;
+      --accent: #1a1a1a;
+      --transition: 0.3s ease;
+      --font-sans: 'Inter', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+      --max-width: 1300px;
+      --section-gap: 130px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.3px;
+      /* 透明飞机表情平铺背景 */
+      background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><text x='10' y='90' font-size='70' opacity='0.06' fill='black'>✈️</text></svg>");
+      background-size: 140px 140px;
+      position: relative;
+    }
+
+    /* 保留极其微弱的点阵纹理，增加层次感（不干扰飞机） */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle, #ccc 0.5px, transparent 0.5px);
+      background-size: 32px 32px;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 导航栏 */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .logo span {
+      font-weight: 500;
+      font-size: 1.9rem;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background-color: var(--accent);
+      transition: width 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--text-primary);
+      padding: 11px 26px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--text-primary);
+      background: white;
+    }
+    .btn-outline:hover {
+      background: var(--text-primary);
+      color: white;
+    }
+
+    /* 英雄区域 */
+    .hero {
+      padding: 110px 0 90px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "🗺️";
+      font-size: 18rem;
+      position: absolute;
+      right: -40px;
+      top: -20px;
+      opacity: 0.04;
+      filter: grayscale(1);
+      pointer-events: none;
+      transform: rotate(-5deg);
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 9vw, 5.6rem);
+      font-weight: 280;
+      line-height: 1.08;
+      margin-bottom: 28px;
+      letter-spacing: -1.5px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 em {
+      font-style: normal;
+      font-weight: 450;
+      border-bottom: 2px solid var(--text-primary);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      font-weight: 300;
+      margin-bottom: 44px;
+      z-index: 1;
+      position: relative;
+    }
+    .btn-primary {
+      background: var(--text-primary);
+      color: white;
+      border: none;
+      padding: 16px 44px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      display: inline-block;
+      z-index: 1;
+      position: relative;
+    }
+    .btn-primary:hover {
+      background: #2c2c2c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .hero-float-emoji {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.07;
+      filter: grayscale(1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 通用标题 */
+    .section-header {
+      margin-bottom: 64px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 300;
+      letter-spacing: -0.5px;
+    }
+    .section-link {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .section-link:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    /* 目的地卡片 */
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-bottom: var(--section-gap);
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .card {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s;
+      position: relative;
+    }
+    .card:hover {
+      background: white;
+    }
+    .card-emoji {
+      font-size: 5rem;
+      padding: 45px 30px 25px;
+      text-align: center;
+      filter: grayscale(0.25);
+      transition: transform 0.3s;
+      background: var(--bg);
+    }
+    .card:hover .card-emoji {
+      transform: scale(1.04);
+      filter: grayscale(0);
+    }
+    .card-content {
+      padding: 24px 30px 34px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-destination {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .card p {
+      color: var(--text-secondary);
+      font-weight: 300;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+    .card-link {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid transparent;
+      width: fit-content;
+      transition: gap 0.2s;
+    }
+    .card-link:hover {
+      gap: 14px;
+      border-bottom: 1px solid var(--text-primary);
+    }
+
+    /* 关于我们 */
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      margin-bottom: var(--section-gap);
+      align-items: center;
+      position: relative;
+    }
+    .about-text h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 24px;
+    }
+    .about-text p {
+      color: var(--text-secondary);
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+    .emoji-display {
+      font-size: 8rem;
+      text-align: center;
+      background: var(--surface);
+      padding: 70px;
+      border: 1px solid var(--border);
+      filter: grayscale(0.25);
+      transition: 0.3s;
+      background-image: linear-gradient(0deg, #f0f0f0 1px, transparent 1px);
+      background-size: 100% 20px;
+    }
+    .emoji-display:hover {
+      filter: grayscale(0);
+    }
+
+    /* 服务流程 */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-bottom: var(--section-gap);
+      text-align: center;
+    }
+    .process-step {
+      padding: 20px 10px;
+    }
+    .step-icon {
+      font-size: 3.5rem;
+      opacity: 0.85;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .process-step h4 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .process-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* 服务特色 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 45px;
+      margin-bottom: var(--section-gap);
+      text-align: center;
+    }
+    .feature-item {
+      padding: 30px 10px;
+    }
+    .feature-emoji {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+      opacity: 0.9;
+    }
+    .feature-item h4 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .feature-item p {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* 客户评价 */
+    .testimonials {
+      background: var(--surface);
+      padding: 85px 0;
+      margin-bottom: var(--section-gap);
+      background-image: linear-gradient(90deg, #eaeaea 1px, transparent 1px);
+      background-size: 30px 100%;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      background: rgba(255,255,255,0.7);
+      padding: 40px;
+      backdrop-filter: blur(4px);
+    }
+    .testimonial {
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1.7;
+      position: relative;
+    }
+    .testimonial::before {
+      content: "“";
+      font-size: 4.5rem;
+      position: absolute;
+      left: -25px;
+      top: -35px;
+      color: #d0d0d0;
+      font-weight: 200;
+    }
+    .testimonial-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+      letter-spacing: 2px;
+    }
+
+    /* 旅行灵感 */
+    .inspiration-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: var(--section-gap);
+    }
+    .blog-card {
+      background: white;
+      padding: 50px 45px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s;
+    }
+    .blog-card:hover {
+      background: #fcfcfc;
+    }
+    .blog-emoji {
+      font-size: 3.2rem;
+      margin-bottom: 24px;
+      opacity: 0.8;
+    }
+    .blog-card h3 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .blog-card p {
+      color: var(--text-secondary);
+      font-weight: 300;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .blog-link {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      align-self: flex-start;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .blog-link:hover {
+      border-bottom-color: var(--text-primary);
+    }
+
+    /* 合作伙伴 */
+    .partners {
+      margin-bottom: var(--section-gap);
+      text-align: center;
+    }
+    .partner-logos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 60px;
+      font-size: 2.8rem;
+      filter: grayscale(0.5);
+      opacity: 0.7;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .partner-logos span:hover {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    /* 订阅 */
+    .newsletter {
+      border-top: 1px solid var(--border);
+      padding: 85px 0;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .newsletter h3 {
+      font-size: 1.9rem;
+      font-weight: 300;
+      margin-bottom: 16px;
+    }
+    .newsletter p {
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+    .subscribe-form {
+      display: flex;
+      max-width: 460px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--text-primary);
+    }
+    .subscribe-form input {
+      flex: 1;
+      border: none;
+      padding: 14px 12px;
+      font-size: 1rem;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+    }
+    .subscribe-form button {
+      background: transparent;
+      border: none;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 14px 22px;
+      color: var(--text-primary);
+      transition: opacity 0.2s;
+    }
+    .subscribe-form button:hover {
+      opacity: 0.6;
+    }
+
+    /* 页脚 */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 300;
+    }
+    .footer-links {
+      display: flex;
+      gap: 34px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .destinations-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid, .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .about-section {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+      .testimonial-grid, .inspiration-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .features-grid, .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 导航栏 -->
+    <nav class="navbar">
+      <a href="#" class="logo"><span>◼</span> 远行志</a>
+      <ul class="nav-links">
+        <li><a href="#">行程</a></li>
+        <li><a href="#">灵感</a></li>
+        <li><a href="#">关于</a></li>
+        <li><a href="#">联系</a></li>
+      </ul>
+      <button class="btn-outline" onclick="alert('演示模式：预约咨询')">预约咨询</button>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+      <div class="hero-float-emoji" style="top:15%;left:5%;">✈️</div>
+      <div class="hero-float-emoji" style="bottom:20%;left:15%;">🌿</div>
+      <div class="hero-float-emoji" style="top:30%;right:10%;">📍</div>
+      <div class="hero-float-emoji" style="bottom:10%;right:20%;">🌙</div>
+      <div class="hero-eyebrow">私人旅行设计工作室</div>
+      <h1>旅行<br>是<em>另一种呼吸</em></h1>
+      <p>我们摒弃标准化的打卡，用极简的审美与深度的在地联结，让每一段旅途成为你私人的叙事诗。</p>
+      <a href="#" class="btn-primary" onclick="alert('开始定制')">开始设计旅程</a>
+    </section>
+
+    <!-- 精选目的地 -->
+    <div class="section-header" style="margin-top: var(--section-gap);">
+      <h2 class="section-title">精选目的地</h2>
+      <a href="#" class="section-link">查看全部 →</a>
+    </div>
+    <div class="destinations-grid">
+      <div class="card">
+        <div class="card-emoji">🏔️❄️</div>
+        <div class="card-content">
+          <div class="card-destination">冰岛 · 冬季</div>
+          <h3>极光与冰洞</h3>
+          <p>深入蓝冰洞内部，住在只有六个房间的设计酒店，在黑色沙滩上等待欧若拉。</p>
+          <a href="#" class="card-link" onclick="alert('查看详情')">探索行程 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">⛩️🍁</div>
+        <div class="card-content">
+          <div class="card-destination">日本 · 京都</div>
+          <h3>禅意秋色</h3>
+          <p>苔寺静坐、茶道私课，在岚山深处避开人潮，让枫叶落进一碗抹茶里。</p>
+          <a href="#" class="card-link" onclick="alert('查看详情')">探索行程 →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">🌊🏝️</div>
+        <div class="card-content">
+          <div class="card-destination">印尼 · 松巴岛</div>
+          <h3>野性荒岛</h3>
+          <p>原始部落文化，骑马踏浪，在无人沙滩上的生态帐篷里听潮汐。</p>
+          <a href="#" class="card-link" onclick="alert('查看详情')">探索行程 →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于我们 -->
+    <div class="about-section">
+      <div class="about-text">
+        <h2>远行志<br>不止于抵达</h2>
+        <p>我们是一个由人类学家、摄影师和酒店控组成的旅行策划团队。拒绝批量生产，我们只接受少量预约，为每一位旅行者编织无法复制的路径。</p>
+        <p>从你脑海中的一个念头，到最终的路书册，我们坚持用最克制的美学处理每一个细节。</p>
+        <a href="#" class="btn-outline" style="display:inline-block;margin-top:16px;" onclick="alert('了解更多')">了解我们的故事</a>
+      </div>
+      <div class="emoji-display">🗺️✈️🌍</div>
+    </div>
+
+    <!-- 服务流程 -->
+    <div class="section-header"><h2 class="section-title">定制流程</h2></div>
+    <div class="process-grid">
+      <div class="process-step"><span class="step-icon">💬</span><h4>深度咨询</h4><p>电话或见面，了解你的旅行性格与隐性需求。</p></div>
+      <div class="process-step"><span class="step-icon">✍️</span><h4>方案勾勒</h4><p>3个工作日内提供初步路线与住宿建议。</p></div>
+      <div class="process-step"><span class="step-icon">📋</span><h4>细节打磨</h4><p>反复调整至完美，预订并制作数字路书。</p></div>
+      <div class="process-step"><span class="step-icon">🛫</span><h4>旅途守护</h4><p>出发后仍可24小时联系，处理任何变动。</p></div>
+    </div>
+
+    <!-- 服务特色 -->
+    <div class="section-header"><h2 class="section-title">为什么选择我们</h2></div>
+    <div class="features-grid">
+      <div class="feature-item"><span class="feature-emoji">✍️</span><h4>一对一设计</h4><p>专属顾问深入沟通，倾听你的旅行节奏。</p></div>
+      <div class="feature-item"><span class="feature-emoji">🗝️</span><h4>隐世居所</h4><p>只合作独立民宿与设计酒店，拒绝连锁。</p></div>
+      <div class="feature-item"><span class="feature-emoji">📖</span><h4>数字路书</h4><p>包含实时导航、预订号、独家推荐。</p></div>
+      <div class="feature-item"><span class="feature-emoji">🕊️</span><h4>轻介入</h4><p>旅途开始后，我们仍默默守护，但不打扰。</p></div>
+    </div>
+
+    <!-- 客户评价 -->
+    <div class="testimonials">
+      <div class="container" style="max-width:1100px;">
+        <div class="section-header"><h2 class="section-title">他们说</h2></div>
+        <div class="testimonial-grid">
+          <div>
+            <p class="testimonial">远行志为我们设计的冰岛环线，完全避开了大巴团，甚至带我们找到了一个只有当地人才知道的野生温泉。那种安静和私密感，至今难忘。</p>
+            <div class="testimonial-author">— 周女士，互联网从业者</div>
+          </div>
+          <div>
+            <p class="testimonial">原本以为定制旅行会昂贵且拘谨，但他们把我们的预算花在了刀刃上，连京都的早餐店都精心标注了“晨光最好的座位”。</p>
+            <div class="testimonial-author">— 陈先生，自由摄影师</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 旅行灵感 -->
+    <div class="section-header">
+      <h2 class="section-title">旅行灵感</h2>
+      <a href="#" class="section-link">阅读更多 →</a>
+    </div>
+    <div class="inspiration-grid">
+      <div class="blog-card">
+        <div class="blog-emoji">🌲📝</div>
+        <h3>北欧森林浴：在没有信号的小屋住三天</h3>
+        <p>我们探访了芬兰极圈内一栋离网木屋，教你如何用最少的行李换取最大的宁静。</p>
+        <a href="#" class="blog-link" onclick="alert('阅读文章')">阅读 →</a>
+      </div>
+      <div class="blog-card">
+        <div class="blog-emoji">🍜🗺️</div>
+        <h3>曼谷街头美食路线：避开游客的七家隐世摊位</h3>
+        <p>当地美食作家贡献的私藏清单，从凌晨的蟹肉饭到河畔的旧城甜点。</p>
+        <a href="#" class="blog-link" onclick="alert('阅读文章')">阅读 →</a>
+      </div>
+    </div>
+
+    <!-- 合作伙伴 -->
+    <div class="partners">
+      <h2 class="section-title" style="margin-bottom:40px;">合作与认可</h2>
+      <div class="partner-logos">
+        <span>🏨</span><span>✈️</span><span>🌐</span><span>📰</span><span>🎒</span><span>🏆</span>
+      </div>
+      <p style="color:var(--text-muted); margin-top:24px; font-weight:300;">全球超过50家精品酒店与独立向导的信任之选</p>
+    </div>
+
+    <!-- 订阅 -->
+    <div class="newsletter">
+      <h3>获取灵感邮件</h3>
+      <p>每月一封，关于目的地、美学与旅行的克制品味。</p>
+      <form class="subscribe-form" onsubmit="event.preventDefault(); alert('感谢订阅（演示模式）');">
+        <input type="email" placeholder="你的邮箱地址" required>
+        <button type="submit">订阅</button>
+      </form>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div>© 2025 远行志旅行定制</div>
+      <div class="footer-links">
+        <a href="#">隐私条款</a>
+        <a href="#">合作联系</a>
+        <a href="#">加入团队</a>
+        <a href="#">常见问题</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
